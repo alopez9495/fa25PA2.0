@@ -68,6 +68,12 @@ void buildFrequencyTable(int freq[], const string& filename) {
     }
     file.close();
 
+    for (int i = 0; i < 26; i++) {
+        if (freq[i] > 0) {
+            cout << char('a' + i) << " : " << freq[i] << "\n";
+        }
+    }
+
     cout << "Frequency table built successfully.\n";
 }
 
