@@ -24,7 +24,14 @@ struct MinHeap {
     int pop(int weightArr[]) {
         // TODO: remove and return smallest index
         // Replace root with last element, then call downheap()
-        return -1; // placeholder
+        if (size == 0) {   //checks if the heap is empty
+            return -1;
+        }
+        int minIdx = data[0];   //stores the root
+        data[0] = data[size - 1];   //moves the last element to the root
+        size--;   //decrements the heap
+        downheap(0, weightArr);   //corrects the order of the heap
+        return minIdx;   //returns the root which was popped out
     }
 
     void upheap(int pos, int weightArr[]) {
@@ -42,6 +49,22 @@ struct MinHeap {
 
     void downheap(int pos, int weightArr[]) {
         // TODO: swap parent downward while larger than any child
+        while (true) {
+            int left = 2 * pos + 1;   //left child
+            int right = 2 * pos + 2;   //right child
+            int smallest = pos;   //current node
+            if (left < size && weightArr[data[left]] < weightArr[data[smallest]]) {
+                smallest = left;
+            }   //checks if left child is smallest
+            if (right < size && weightArr[data[right]] < weightArr[data[smallest]]) {
+                smallest = right;
+            }   //checks if right child is smallest
+            if (smallest == pos) {   //if pos is already smallest, heap is correct
+                break;
+            }
+            swap(data[pos], data[smallest]);   //swaps are made to correct heap
+            pos = smallest;   //moves down to child's position and continues checks
+        }
     }
 };
 
