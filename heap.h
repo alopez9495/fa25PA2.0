@@ -16,6 +16,9 @@ struct MinHeap {
 
     void push(int idx, int weightArr[]) {
         // TODO: insert index at end of heap, restore order using upheap()
+        data[size] = idx;   //index goes to end of the heap
+        upheap(size, weightArr);   //restores order of the heap
+        size++;   //size of the array increases by 1
     }
 
     int pop(int weightArr[]) {
@@ -26,6 +29,15 @@ struct MinHeap {
 
     void upheap(int pos, int weightArr[]) {
         // TODO: swap child upward while smaller than parent
+        while (pos > 0) {
+            int parent = (pos - 1) / 2;   //sets the parent of the child
+            if (weightArr[data[pos]] < weightArr[data[parent]]) {   //checks if the child is smaller than the parent
+                swap(data[pos], data[parent]);   //swaps the child up with the parent
+                pos = parent;   //checks to see if more upheaping needs to happen
+            } else {
+                break;
+            }
+        }
     }
 
     void downheap(int pos, int weightArr[]) {
