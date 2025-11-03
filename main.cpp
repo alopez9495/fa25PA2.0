@@ -128,6 +128,25 @@ void generateCodes(int root, string codes[]) {
     // Use stack<pair<int, string>> to simulate DFS traversal.
     // Left edge adds '0', right edge adds '1'.
     // Record code when a leaf node is reached.
+    stack<pair<int, string>> st;   //stores pairs of node index and current binary code
+    st.push({root, ""});   //starts DFS traversal from the root with an empty code
+    while (!st.empty()) {   //processes all nodes
+        auto [node, code] = st.top();
+        st.pop();   //gets top element from the stack
+
+        if (leftArr[node] == -1 && rightArr[node] == -1) {   //runs if the node is a leaf
+            int idx = charArr[node] - 'a';   //converts char to index
+            codes[idx] = code;   //stores the generated code for this character
+        } else {
+            if (rightArr[node] != -1) {   //if node has a right child, we're pushing it with 1 appended to the code
+                st.push({rightArr[node], code + "1"});
+            }
+            if (leftArr[node] != -1) {   //if node has a left child, we're pushing it with 0 appended to the code
+                st.push({leftArr[node], code + "0"});
+            }
+        }
+    }
+    cout << "Success with generating binary codes.\n";
 }
 
 // Step 5: Print table and encoded message
